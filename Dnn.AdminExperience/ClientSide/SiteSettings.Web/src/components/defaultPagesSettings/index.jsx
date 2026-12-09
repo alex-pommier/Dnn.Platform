@@ -60,7 +60,7 @@ class DefaultPagesSettingsPanelBody extends Component {
         let defaultPagesSettings = Object.assign({}, state.defaultPagesSettings);
 
         if (key === "SplashTabId" || key === "HomeTabId" || key === "LoginTabId" || key === "RegisterTabId" ||
-            key === "UserTabId" || key === "SearchTabId" || key === "Custom404TabId" || key === "Custom500TabId" ||
+            key === "MyAccountTabId" || key === "UserTabId" || key === "SearchTabId" || key === "Custom404TabId" || key === "Custom500TabId" ||
             key === "TermsTabId" || key === "PrivacyTabId") {
             if (defaultPagesSettings[key] !== parseInt(event)) {
                 defaultPagesSettings[key] = event;
@@ -97,21 +97,14 @@ class DefaultPagesSettingsPanelBody extends Component {
     }
 
     onCancel() {
-        const {props} = this;
-        util.utilities.confirm(resx.get("SettingsRestoreWarning"), resx.get("Yes"), resx.get("No"), () => {
-            props.dispatch(SiteBehaviorActions.getDefaultPagesSettings(props.portalId, props.cultureCode, (data) => {
-                let defaultPagesSettings = Object.assign({}, data.Settings);
-                this.setState({
-                    defaultPagesSettings
-                });
-            }));
-        });
+        util.utilities.confirm(resx.get("SettingsRestoreWarning"), resx.get("Yes"), resx.get("No"), () => this.loadData());
     }
 
      
     render() {
         const {props, state} = this;
         const noneSpecifiedText = "<" + resx.get("NoneSpecified") + ">";
+        const classicEditorText = resx.get("UseClassicEditor");
         const TabParameters = {
             portalId: props.portalId !== undefined ? props.portalId : -2,
             cultureCode: props.cultureCode || "",
@@ -134,7 +127,7 @@ class DefaultPagesSettingsPanelBody extends Component {
                     />
                     <PagePicker
                         serviceFramework={util.utilities.sf}
-                        style={{ width: "100%", zIndex: 7 }}
+                        style={{ width: "100%", zIndex: 9 }}
                         selectedTabId={state.defaultPagesSettings.HomeTabId ? state.defaultPagesSettings.HomeTabId : -1}
                         OnSelect={this.onSettingChange.bind(this, "HomeTabId")}
                         defaultLabel={state.defaultPagesSettings.HomeTabName ? state.defaultPagesSettings.HomeTabName : noneSpecifiedText}
@@ -150,7 +143,7 @@ class DefaultPagesSettingsPanelBody extends Component {
                     />
                     <PagePicker
                         serviceFramework={util.utilities.sf}
-                        style={{ width: "100%", zIndex: 6 }}
+                        style={{ width: "100%", zIndex: 8 }}
                         selectedTabId={state.defaultPagesSettings.LoginTabId ? state.defaultPagesSettings.LoginTabId : -1}
                         OnSelect={this.onSettingChange.bind(this, "LoginTabId")}
                         defaultLabel={state.defaultPagesSettings.LoginTabName ? state.defaultPagesSettings.LoginTabName : noneSpecifiedText}
@@ -169,7 +162,7 @@ class DefaultPagesSettingsPanelBody extends Component {
                     />
                     <PagePicker
                         serviceFramework={util.utilities.sf}
-                        style={{ width: "100%", zIndex: 5 }}
+                        style={{ width: "100%", zIndex: 7 }}
                         selectedTabId={state.defaultPagesSettings.RegisterTabId ? state.defaultPagesSettings.RegisterTabId : -1}
                         OnSelect={this.onSettingChange.bind(this, "RegisterTabId")}
                         defaultLabel={state.defaultPagesSettings.RegisterTabName ? state.defaultPagesSettings.RegisterTabName : noneSpecifiedText}
@@ -185,7 +178,7 @@ class DefaultPagesSettingsPanelBody extends Component {
                     />
                     <PagePicker
                         serviceFramework={util.utilities.sf}
-                        style={{ width: "100%", zIndex: 4 }}
+                        style={{ width: "100%", zIndex: 6 }}
                         selectedTabId={state.defaultPagesSettings.UserTabId ? state.defaultPagesSettings.UserTabId : -1}
                         OnSelect={this.onSettingChange.bind(this, "UserTabId")}
                         defaultLabel={state.defaultPagesSettings.UserTabName ? state.defaultPagesSettings.UserTabName : noneSpecifiedText}
@@ -335,6 +328,22 @@ class DefaultPagesSettingsPanelBody extends Component {
                         noneSpecifiedText={noneSpecifiedText}
                         CountText={"{0} Results"}
                         PortalTabsParameters={TabParameters_1}
+                    />
+                </InputGroup>
+                <InputGroup>
+                    <Label
+                        tooltipMessage={resx.get(state.defaultPagesSettings.EditProfileTabId > 0 ? "MyAccountWithProfilePage.Help" : "plMyAccountTabId.Help")}
+                        label={resx.get("plMyAccountTabId")}
+                    />
+                    <PagePicker
+                        serviceFramework={util.utilities.sf}
+                        style={{ width: "100%", zIndex: 1 }}
+                        selectedTabId={state.defaultPagesSettings.MyAccountTabId || -1}
+                        OnSelect={this.onSettingChange.bind(this, "MyAccountTabId")}
+                        defaultLabel={state.defaultPagesSettings.MyAccountTabName || classicEditorText}
+                        noneSpecifiedText={classicEditorText}
+                        CountText={"{0} Results"}
+                        PortalTabsParameters={TabParameters_2}
                     />
                 </InputGroup>
             </div>;

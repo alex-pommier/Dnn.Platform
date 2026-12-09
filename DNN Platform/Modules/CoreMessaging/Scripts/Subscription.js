@@ -4,6 +4,10 @@
 (function ($) {
     window.Subscription = function Subscription (ko, settings, bindingElement) {
         var that = this;
+        var scope = document.getElementById(bindingElement);
+        function statusElement(name) {
+            return $(scope).find('[data-subscription-id="' + name + '"], [id="' + name + '"]');
+        }
 
         $.extend(this, Subscription.defaultSettings, settings);
         $.extend(this, settings);
@@ -52,11 +56,11 @@
         
         this.save = function() {
             var startSearch = function () {
-                $('#fsFrequency', settings.moduleScope).addClass('searching');
+                statusElement('fsFrequency').addClass('searching');
             };
 
             var finishSearch = function () {
-                $('#fsFrequency', settings.moduleScope).removeClass('searching');
+                statusElement('fsFrequency').removeClass('searching');
             };
 
             var success = function (model) {
@@ -64,8 +68,8 @@
                 that.messageFrequency = model.messagesEmailFrequency;
                 that.notificationFrequency = model.notificationsEmailFrequency;
 
-                $('#divUpdated').show();
-                $("#divUpdated").delay(1800).hide(400);
+                statusElement('divUpdated').show();
+                statusElement('divUpdated').delay(1800).hide(400);
                 finishSearch();
             };
 
@@ -83,8 +87,8 @@
             startSearch();
 
             var params = {                
-                NotifyFreq: $('#ddlNotify').val(),
-                MsgFreq: $('#ddlMsg').val()
+                NotifyFreq: that.notifyFrequency(),
+                MsgFreq: that.msgFrequency()
             };
 
             that.requestService('Subscriptions/UpdateSystemSubscription', 'post', params, success, failure);
@@ -94,9 +98,9 @@
             var localizer = that.localizationController;
             
             var success = function () {
-                $('#divUnsubscribed').show();                
+                statusElement('divUnsubscribed').show();
                 that.subscriptionsViewModel.search();
-                $("#divUnsubscribed").delay(1800).hide(400);
+                statusElement('divUnsubscribed').delay(1800).hide(400);
             };
 
             var failure = function (xhr, status) {
